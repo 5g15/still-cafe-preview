@@ -34,7 +34,7 @@ export const CAFE_INFO = {
   ],
   pickupNote: "Average prep time 8–12 mins. Self-pickup at the front counter.",
   // Replace with your live WhatsApp number (digits only, with country code, no '+')
-  whatsappNumber: "6588880000",
+  whatsappNumber: "6592727997",
   defaultOrderMessage: "Hi Still Cafe! I'd like to place a pickup order:",
 } as const;
 
