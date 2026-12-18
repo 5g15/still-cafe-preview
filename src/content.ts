@@ -25,11 +25,12 @@ export const CAFE_INFO = {
   storyEyebrow: "DRINKS & BAKES",
   storyStatement:
     "Pause to savour each sip. From our small but curated menu of coffee, ceremonial matcha, and soothing teas to freshly toasted bagels and scones.",
-  location: "42 Keong Saik Road, #01-02, Singapore 089146",
+  location: "#01-1159, 421 Ang Mo Kio Avenue 10, Singapore 560421",
   hours: [
-    { days: "Tue – Fri", time: "08:30 – 17:30" },
-    { days: "Sat – Sun", time: "09:00 – 18:00" },
-    { days: "Mon", time: "Closed" },
+    { days: "Mon – Wed & Fri", time: "10:30 – 17:00" },
+    { days: "Sat", time: "09:30 – 16:30" },
+    { days: "Sun", time: "12:30 – 17:00" },
+    { days: "Thu", time: "Closed" },
   ],
   pickupNote: "Average prep time 8–12 mins. Self-pickup at the front counter.",
   // Replace with your live WhatsApp number (digits only, with country code, no '+')

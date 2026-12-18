@@ -115,7 +115,7 @@ export function Header() {
         <div>
           <div className="drawer__info">
             <p>{CAFE_INFO.location}</p>
-            <p>Tue – Fri 08:30 – 17:30 · Sat – Sun 09:00 – 18:00</p>
+            <p>Mon – Wed & Fri 10:30 – 17:00 · Sat 09:30 – 16:30 · Sun 12:30 – 17:00</p>
           </div>
           <a
             href={buildWhatsAppUrl()}

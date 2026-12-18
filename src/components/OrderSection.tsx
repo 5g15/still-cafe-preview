@@ -31,9 +31,9 @@ export function OrderSection() {
             <div>
               <span className="order-detail__label">Operating Hours</span>
               <p className="order-detail__value">
-                Tue – Fri: 08:30 – 17:30
+                Mon – Wed & Fri: 10:30 – 17:00
                 <br />
-                Sat – Sun: 09:00 – 18:00 · Mon: Closed
+                Sat: 09:30 – 16:30 · Sun: 12:30 – 17:00 · Thu: Closed
               </p>
             </div>
           </div>
