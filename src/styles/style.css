@@ -168,7 +168,7 @@ section[id] {
 }
 
 /* ==========================================================================
-   2. Fixed Header (transparent over hero -> Still Cafe Cobalt Blue on scroll)
+   2. Fixed Header (transparent over paper hero -> Still Cafe Cobalt on scroll)
    ========================================================================== */
 .header {
   position: fixed;
@@ -178,11 +178,12 @@ section[id] {
   z-index: 100;
   padding: 22px var(--pad);
   background: transparent;
-  color: #ffffff;
+  color: var(--primary);
   border-bottom: 1px solid transparent;
   transition:
     background-color 0.3s var(--ease),
     padding 0.3s var(--ease),
+    color 0.3s var(--ease),
     border-color 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
 }
@@ -215,11 +216,19 @@ section[id] {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
   transition: color 0.2s var(--ease), opacity 0.2s var(--ease);
 }
 
 .header__link:hover {
+  color: var(--primary);
+}
+
+.header--scrolled .header__link {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.header--scrolled .header__link:hover {
   color: var(--muted-bg);
 }
 
@@ -233,12 +242,22 @@ section[id] {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   border-radius: 0;
-  background: var(--muted-bg);
-  color: var(--primary-dark);
+  background: var(--primary);
+  color: #ffffff;
   transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
 }
 
 .header__cta:hover {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+.header--scrolled .header__cta {
+  background: var(--muted-bg);
+  color: var(--primary-dark);
+}
+
+.header--scrolled .header__cta:hover {
   background: #ffffff;
   color: var(--primary);
 }
@@ -373,7 +392,7 @@ section[id] {
 }
 
 /* ==========================================================================
-   3. Full-Viewport Seamless Ping-Pong 3D Matcha Hero
+   3. Full-Viewport Seamless Ping-Pong 3D Matcha Hero (Paper Ground, No Gradient)
    ========================================================================== */
 .hero {
   position: relative;
@@ -381,7 +400,10 @@ section[id] {
   min-height: 600px;
   width: 100%;
   overflow: hidden;
-  background: #b5b8b7;
+  background-color: #f3f3f1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -393,8 +415,8 @@ section[id] {
   inset: 0;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse at 50% 48%, #d6d8d7 0%, #b7bab9 58%, #9fa3a2 100%);
   pointer-events: none;
+  overflow: hidden;
 }
 
 .hero__video {
@@ -403,30 +425,24 @@ section[id] {
   max-height: 100%;
   object-fit: contain;
   display: block;
-  transform: translateY(2%) scale(0.9);
+  transform: translateY(-2%) scale(0.9);
   transform-origin: center center;
-  filter: brightness(1.12) saturate(1.14) contrast(1.02);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
-  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  filter: brightness(1.15) contrast(1.14) saturate(1.18);
+  -webkit-mask-image: radial-gradient(ellipse 34% 49% at 50% 45%, #000 72%, transparent 98%);
+  mask-image: radial-gradient(ellipse 34% 49% at 50% 45%, #000 72%, transparent 98%);
 }
 
-.hero__scrim {
-  position: absolute;
-  inset: 0;
+/* Suppress iOS Safari / WebKit native play button overlays */
+.hero__video::-webkit-media-controls,
+.hero__video::-webkit-media-controls-enclosure,
+.hero__video::-webkit-media-controls-panel,
+.hero__video::-webkit-media-controls-play-button,
+.hero__video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(22, 30, 26, 0.16) 0%,
-    rgba(255, 250, 236, 0.05) 30%,
-    rgba(255, 250, 236, 0) 64%,
-    rgba(20, 28, 24, 0.28) 100%
-  );
 }
 
 .hero__frame {
@@ -435,12 +451,12 @@ section[id] {
   bottom: 0;
   height: 100%;
   width: auto;
-  max-width: 32vw;
+  max-width: 16vw;
   object-fit: cover;
   pointer-events: none;
   user-select: none;
   z-index: 1;
-  filter: brightness(1.04) saturate(1.08);
+  filter: brightness(1.02) saturate(1.06);
 }
 
 .hero__frame--left {
@@ -463,18 +479,17 @@ section[id] {
   align-items: flex-end;
   justify-content: space-between;
   gap: 32px;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .hero__eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: var(--serif);
   font-style: italic;
   font-size: clamp(1.05rem, 1.8vw, 1.35rem);
   font-weight: 400;
   letter-spacing: 0.02em;
-  color: var(--muted-bg);
-  text-shadow: 0 2px 14px rgba(16, 22, 18, 0.35);
+  color: var(--primary);
 }
 
 .hero__title {
@@ -483,9 +498,8 @@ section[id] {
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: 0.01em;
-  color: #ffffff;
-  margin: 0 0 26px;
-  text-shadow: 0 3px 22px rgba(16, 22, 18, 0.35);
+  color: var(--ink);
+  margin: 0 0 24px;
 }
 
 .hero__buttons {
@@ -499,21 +513,21 @@ section[id] {
   align-items: center;
   justify-content: center;
   padding: 12px 26px;
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 1.5px solid var(--ink);
   border-radius: 0;
   font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--ink);
   background: transparent;
   transition: background-color 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
 }
 
 .hero__btn:hover {
-  background: var(--muted-bg);
-  border-color: var(--muted-bg);
-  color: var(--primary-dark);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
 }
 
 .hero__btn--primary {
@@ -536,16 +550,16 @@ section[id] {
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--primary);
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(55, 69, 156, 0.45);
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
   white-space: nowrap;
 }
 
 .hero__scroll:hover {
-  color: var(--muted-bg);
-  border-color: var(--muted-bg);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 /* ==========================================================================
@@ -1084,16 +1098,34 @@ section[id] {
   }
 
   .hero {
-    padding: 88px 20px 36px;
+    padding: 76px 20px 32px;
   }
 
   .hero__frame {
     display: none;
   }
 
+  /* Crop sides of 16:9 video on mobile so the full matcha drink fills the upper-middle cleanly */
+  .hero__media {
+    top: 28px;
+    bottom: 210px;
+    left: 0;
+    right: 0;
+    display: block;
+  }
+
   .hero__video {
-    width: 100%;
-    transform: translateY(-4%) scale(0.92);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: auto;
+    height: 92%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    transform: translate(-50%, -48%);
+    -webkit-mask-image: radial-gradient(ellipse 32% 49% at 50% 46%, #000 74%, transparent 98%);
+    mask-image: radial-gradient(ellipse 32% 49% at 50% 46%, #000 74%, transparent 98%);
   }
 
   .hero__content {

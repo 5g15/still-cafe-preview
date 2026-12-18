@@ -12,10 +12,41 @@ export function Hero({ onVideoReady }: HeroProps) {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.defaultPlaybackRate = HERO_PLAYBACK_RATE;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.defaultPlaybackRate = HERO_PLAYBACK_RATE;
+    video.playbackRate = HERO_PLAYBACK_RATE;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+
+    const tryPlay = () => {
       video.playbackRate = HERO_PLAYBACK_RATE;
-    }
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // iOS Low Power Mode may defer autoplay until first touch
+        });
+      }
+    };
+
+    tryPlay();
+
+    const onFirstInteraction = () => {
+      tryPlay();
+      window.removeEventListener("touchstart", onFirstInteraction);
+      window.removeEventListener("pointerdown", onFirstInteraction);
+    };
+
+    window.addEventListener("touchstart", onFirstInteraction, { passive: true });
+    window.addEventListener("pointerdown", onFirstInteraction, { passive: true });
+
+    return () => {
+      window.removeEventListener("touchstart", onFirstInteraction);
+      window.removeEventListener("pointerdown", onFirstInteraction);
+    };
   }, []);
 
   const syncRate = () => {
@@ -26,17 +57,26 @@ export function Hero({ onVideoReady }: HeroProps) {
   };
 
   return (
-    <section id="hero" className="hero" aria-label="Still Cafe">
+    <section
+      id="hero"
+      className="hero"
+      aria-label="Still Cafe"
+      style={{ backgroundImage: `url(${HERO_MEDIA.heroPaperSrc})` }}
+    >
       <div className="hero__media">
         <video
           ref={videoRef}
           className="hero__video"
           src={HERO_MEDIA.videoSrc}
+          poster={HERO_MEDIA.posterSrc}
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
+          controls={false}
+          disablePictureInPicture
+          disableRemotePlayback
           onLoadedMetadata={syncRate}
           onPlay={syncRate}
           onCanPlayThrough={() => {
@@ -49,7 +89,6 @@ export function Hero({ onVideoReady }: HeroProps) {
           }}
           onError={onVideoReady}
         />
-        <div className="hero__scrim" aria-hidden="true" />
       </div>
 
       <img

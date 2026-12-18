@@ -44,6 +44,8 @@ export function buildWhatsAppUrl(customMessage?: string): string {
 
 export const HERO_MEDIA = {
   videoSrc: `${import.meta.env.BASE_URL}media/matcha-hero.mp4`,
+  posterSrc: `${import.meta.env.BASE_URL}media/matcha-poster.jpg`,
+  heroPaperSrc: `${import.meta.env.BASE_URL}media/hero-paper.jpg`,
   frameLeftSrc: `${import.meta.env.BASE_URL}media/hero-frame-left.png`,
   frameRightSrc: `${import.meta.env.BASE_URL}media/hero-frame-right.png`,
   menuPaperSrc: `${import.meta.env.BASE_URL}media/menu-paper.png`,
