@@ -1,0 +1,1152 @@
+:root {
+  --bg: #fbf8ec;
+  --surface: #ffffff;
+  --muted-bg: #f6eed1;
+  --secondary: #ede3bf;
+  --ink: #1b2030;
+  --ink-2: #545c70;
+  --ink-3: #7d8599;
+  --primary: #37459c;
+  --primary-dark: #252f6b;
+  --primary-light: #d7def7;
+  --gold-line: #c4a56a;
+  --border: #e5dec4;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+  --pad: clamp(20px, 4vw, 48px);
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* ==========================================================================
+   Wordmark
+   ========================================================================== */
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   1. Editorial Preloader
+   ========================================================================== */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--muted-bg);
+  color: var(--primary);
+  transition: opacity 0.65s var(--ease), visibility 0.65s var(--ease);
+}
+
+.loader--done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.loader__ring-wrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+}
+
+.loader__svg {
+  width: 104px;
+  height: 104px;
+  transform: rotate(-90deg);
+}
+
+.loader__track {
+  fill: none;
+  stroke: rgba(55, 69, 156, 0.18);
+  stroke-width: 1.75;
+}
+
+.loader__arc {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.75;
+  stroke-linecap: butt;
+  transition: stroke-dashoffset 0.16s linear;
+}
+
+.loader__pct {
+  position: absolute;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+
+.loader__label {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   2. Fixed Header (transparent over hero -> Still Cafe Cobalt Blue on scroll)
+   ========================================================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 22px var(--pad);
+  background: transparent;
+  color: #ffffff;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s var(--ease),
+    padding 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.header--scrolled {
+  padding: 15px var(--pad);
+  background: var(--primary);
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 16px rgba(27, 32, 48, 0.12);
+}
+
+.header__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header__link {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.header__link:hover {
+  color: var(--muted-bg);
+}
+
+.header__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 0;
+  background: var(--muted-bg);
+  color: var(--primary-dark);
+  transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.header__cta:hover {
+  background: #ffffff;
+  color: var(--primary);
+}
+
+.header__burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.header__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 22px;
+}
+
+.header__bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+}
+
+/* Mobile Slide-Over Drawer */
+.drawer-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(27, 32, 48, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+}
+
+.drawer-scrim--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 130;
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg);
+  color: var(--ink);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 32px;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.4s var(--ease-io);
+}
+
+.drawer--open {
+  transform: translateX(0);
+}
+
+.drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--primary);
+}
+
+.drawer__close {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.drawer__nav {
+  display: flex;
+  flex-direction: column;
+  margin: 28px 0;
+}
+
+.drawer__link {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+  transition: color 0.2s var(--ease), padding-left 0.2s var(--ease);
+}
+
+.drawer__link:hover {
+  color: var(--primary);
+  padding-left: 6px;
+}
+
+.drawer__info {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  margin-bottom: 24px;
+}
+
+.drawer__info p {
+  margin: 0 0 6px;
+}
+
+.drawer__cta {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 15px 20px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.2s var(--ease);
+}
+
+.drawer__cta:hover {
+  background: var(--primary-dark);
+}
+
+/* ==========================================================================
+   3. Full-Viewport Seamless Ping-Pong 3D Matcha Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  width: 100%;
+  overflow: hidden;
+  background: #b5b8b7;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(96px + var(--pad)) clamp(24px, 12vw, 176px) clamp(40px, 7vh, 72px);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 48%, #d6d8d7 0%, #b7bab9 58%, #9fa3a2 100%);
+  pointer-events: none;
+}
+
+.hero__video {
+  width: min(100%, calc(100svh * 16 / 9));
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  transform: translateY(2%) scale(0.9);
+  transform-origin: center center;
+  filter: brightness(1.12) saturate(1.14) contrast(1.02);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(22, 30, 26, 0.16) 0%,
+    rgba(255, 250, 236, 0.05) 30%,
+    rgba(255, 250, 236, 0) 64%,
+    rgba(20, 28, 24, 0.28) 100%
+  );
+}
+
+.hero__frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: 32vw;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  filter: brightness(1.04) saturate(1.08);
+}
+
+.hero__frame--left {
+  left: 0;
+  object-position: left center;
+}
+
+.hero__frame--right {
+  right: 0;
+  object-position: right center;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  color: #ffffff;
+}
+
+.hero__eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--muted-bg);
+  text-shadow: 0 2px 14px rgba(16, 22, 18, 0.35);
+}
+
+.hero__title {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6.2vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  margin: 0 0 26px;
+  text-shadow: 0 3px 22px rgba(16, 22, 18, 0.35);
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: transparent;
+  transition: background-color 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.hero__btn:hover {
+  background: var(--muted-bg);
+  border-color: var(--muted-bg);
+  color: var(--primary-dark);
+}
+
+.hero__btn--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.hero__btn--primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #ffffff;
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+.hero__scroll:hover {
+  color: var(--muted-bg);
+  border-color: var(--muted-bg);
+}
+
+/* ==========================================================================
+   4. Editorial Brand Statement (Warm Butter-Cream + Cobalt)
+   ========================================================================== */
+.story-section {
+  background: var(--bg);
+  padding: clamp(84px, 12vh, 132px) var(--pad);
+}
+
+.story-section__inner {
+  max-width: 896px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.story-section__statement {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: balance;
+  margin: 0 auto 40px;
+}
+
+.underline-link {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--primary);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.underline-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.story-metrics {
+  margin-top: 64px;
+  padding: 36px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.story-metric__val {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.story-metric__label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   5. Printed Paper Menu Section (Still Cafe Warm Cream + Cobalt Ink)
+   ========================================================================== */
+.menu-section {
+  background: var(--muted-bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: clamp(80px, 11vh, 128px) var(--pad);
+}
+
+.menu-section__wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.menu-section__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.filter-tab {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding: 6px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.filter-tab:hover {
+  color: var(--primary);
+}
+
+.filter-tab--active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Physical Printed Menu Sheet using uploaded ribbed cream paper */
+.paper-menu {
+  position: relative;
+  max-width: 840px;
+  margin: 0 auto;
+  background-color: #fbf9f2;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding: clamp(44px, 7vw, 84px) clamp(28px, 6.5vw, 76px);
+  box-shadow:
+    0 24px 60px rgba(27, 32, 48, 0.08),
+    0 2px 10px rgba(27, 32, 48, 0.04);
+}
+
+.paper-menu::after {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(196, 165, 106, 0.55);
+  pointer-events: none;
+}
+
+.paper-menu__masthead {
+  text-align: center;
+  padding-bottom: 26px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid rgba(55, 69, 156, 0.22);
+}
+
+.paper-menu__kicker {
+  margin: 0 0 10px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.paper-menu__brand {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  letter-spacing: 0.18em;
+  color: var(--primary);
+  margin: 0 0 8px;
+}
+
+.paper-menu__sub {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--ink-2);
+}
+
+.paper-menu__group {
+  margin-bottom: 38px;
+}
+
+.paper-menu__group:last-of-type {
+  margin-bottom: 0;
+}
+
+.paper-menu__group-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.paper-menu__group-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.paper-menu__group-rule {
+  flex: 1;
+  height: 1px;
+  background: rgba(55, 69, 156, 0.2);
+}
+
+.paper-menu__hc {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.paper-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.paper-item__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.paper-item__title-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.paper-item__name {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.paper-item__detail {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
+.paper-item__leader {
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 1px dotted rgba(55, 69, 156, 0.35);
+  transform: translateY(-4px);
+}
+
+.paper-item__price {
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.paper-item__order {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  white-space: nowrap;
+  margin-left: 10px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.paper-item__order:hover {
+  color: var(--primary-dark);
+  border-bottom-color: var(--primary-dark);
+}
+
+.paper-menu__addons {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(55, 69, 156, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.paper-menu__addon {
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.paper-menu__addon-price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.paper-menu__foot {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(55, 69, 156, 0.22);
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   6. Order Now Editorial Banner + Paper Gummy Button
+   ========================================================================== */
+.order-section {
+  background: var(--bg);
+  padding: clamp(88px, 12vh, 136px) var(--pad);
+}
+
+.order-section__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.order-section__title {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+
+.order-section__copy {
+  margin: 0 auto 4px;
+  max-width: 50ch;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink-2);
+}
+
+/* Paper Gummy Button embedded stage */
+.gummy-wrap {
+  position: relative;
+  width: min(100%, 640px);
+  aspect-ratio: 640 / 260;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.gummy-cv {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.gummy-btn {
+  position: absolute;
+  border: 0;
+  background: none;
+  color: transparent;
+  font-size: 1px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.gummy-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 6px;
+}
+
+.gummy-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.order-details {
+  margin-top: 24px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  text-align: left;
+}
+
+.order-detail__label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.order-detail__value {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   7. Still Cafe Cobalt-Navy 4-Column Footer
+   ========================================================================== */
+.footer {
+  background: var(--primary-dark);
+  color: var(--bg);
+  padding: 76px var(--pad) 36px;
+}
+
+.footer__grid {
+  max-width: 1280px;
+  margin: 0 auto 56px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+.footer__bio {
+  margin: 16px 0 0;
+  max-width: 32ch;
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: rgba(251, 248, 236, 0.78);
+  line-height: 1.65;
+}
+
+.footer__heading {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-bg);
+  margin: 0 0 18px;
+}
+
+.footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: rgba(251, 248, 236, 0.8);
+}
+
+.footer__list a:hover {
+  color: var(--muted-bg);
+}
+
+.footer__bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: 26px;
+  border-top: 1px solid rgba(251, 248, 236, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.76rem;
+  font-weight: 300;
+  color: rgba(251, 248, 236, 0.56);
+}
+
+.footer__legal {
+  display: flex;
+  gap: 24px;
+}
+
+.footer__legal a:hover {
+  color: var(--muted-bg);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 960px) {
+  .header__nav {
+    display: none;
+  }
+
+  .header__burger {
+    display: inline-flex;
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 16px 20px;
+  }
+
+  .header--scrolled {
+    padding: 13px 20px;
+  }
+
+  .hero {
+    padding: 88px 20px 36px;
+  }
+
+  .hero__frame {
+    display: none;
+  }
+
+  .hero__video {
+    width: 100%;
+    transform: translateY(-4%) scale(0.92);
+  }
+
+  .hero__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .hero__title {
+    margin-bottom: 18px;
+  }
+
+  .hero__buttons {
+    width: 100%;
+  }
+
+  .hero__btn {
+    flex: 1 1 auto;
+    padding: 12px 18px;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .story-metrics,
+  .order-details,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-section__top {
+    margin-bottom: 28px;
+    gap: 16px;
+  }
+
+  .menu-filters {
+    gap: 12px 18px;
+  }
+
+  .paper-menu {
+    padding: 46px 24px 38px;
+  }
+
+  .paper-menu::after {
+    inset: 10px;
+  }
+
+  .paper-item__name {
+    font-size: 1rem;
+  }
+
+  .paper-item__order {
+    display: none;
+  }
+}
