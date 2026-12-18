@@ -57,12 +57,7 @@ export function Hero({ onVideoReady }: HeroProps) {
   };
 
   return (
-    <section
-      id="hero"
-      className="hero"
-      aria-label="Still Cafe"
-      style={{ backgroundImage: `url(${HERO_MEDIA.heroPaperSrc})` }}
-    >
+    <section id="hero" className="hero" aria-label="Still Cafe">
       <div className="hero__media">
         <video
           ref={videoRef}
